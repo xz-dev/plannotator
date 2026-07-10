@@ -23,28 +23,19 @@
   ],
   "pi": {
     "extensions": [
-      "./"
+      "./extension.js"
     ]
   },
   "files": [
-    "index.ts",
-    "assistant-message.ts",
-    "current-pi-session.ts",
-    "plannotator-browser.ts",
-    "plannotator-events.ts",
-    "server.ts",
-    "tool-scope.ts",
-    "config.ts",
-    "plannotator.json",
-    "server/",
-    "generated/",
-    "README.md",
-    "plannotator.html",
-    "review-editor.html"
+    "dist",
+    "extension.js",
+    "README.md"
   ],
   "scripts": {
-    "build": "cp ../hook/dist/index.html plannotator.html && cp ../hook/dist/review.html review-editor.html && bash vendor.sh",
-    "prepublishOnly": "cd ../.. && bun run build:pi"
+    "build": "cp ../hook/dist/index.html plannotator.html && cp ../hook/dist/review.html review-editor.html && bash vendor.sh && bun run build:extension",
+    "prepublishOnly": "cd ../.. && bun run build:pi",
+    "build:extension": "esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/extension.js && cp plannotator.json plannotator.html review-editor.html dist/",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@joplin/turndown-plugin-gfm": "^1.0.64",
@@ -63,6 +54,7 @@
     "@earendil-works/pi-coding-agent": ">=0.74.0",
     "@earendil-works/pi-agent-core": ">=0.74.0",
     "@earendil-works/pi-ai": ">=0.74.0",
-    "@earendil-works/pi-tui": ">=0.74.0"
+    "@earendil-works/pi-tui": ">=0.74.0",
+    "esbuild": "^0.27.0"
   }
 }
